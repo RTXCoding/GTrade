@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charts and Screening · Trading Viewer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" data-view="charts">
+  <a class="logo" href="index.html">Trading Viewer</a>
+  <header>
+    <input class="search" id="search" type="search" placeholder="search symbols..." aria-label="Search watchlist">
+    <div class="icons-wrap">
+      <div class="icons">
+        <button class="round" data-pop="No new notifications." aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 17V10a6 6 0 0 1 12 0v7M4 17h16M10 21h4"/></svg></button>
+        <button class="round" data-pop="Sign-in is not built yet." aria-label="Profile" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 21a7.500 7.500 0 0 1 15 0"/></svg></button>
+      </div>
+      <div class="pop" id="pop" role="status" hidden></div>
+    </div>
+  </header>
+  <nav id="nav" aria-label="Main"></nav>
+  <section class="chart panel" aria-label="GOOG chart">
+    <div class="chart-head"><h2>GOOG · Alphabet Inc.</h2><span class="note" id="cnote">Example chart, not real prices</span></div>
+    <div id="big"></div>
+  </section>
+  <aside class="info">
+    <div class="panel">
+      <div class="ticker"><span class="mark" aria-hidden="true">✕</span>GOOG</div>
+      <div class="quote"><span id="q-price">XX.XX USD</span><span class="up" id="q-chg">+1.24 +2.3%</span></div>
+      <div class="note" id="q-note">Placeholder quote</div>
+    </div>
+    <div class="panel" id="live"><p class="note" style="margin:0">Live data runs only in the downloaded files. This preview shows example data.</p></div>
+    <div class="panel"><h3>Company info</h3><dl>
+      <div class="row"><dt>Name</dt><dd>Alphabet Inc.</dd></div>
+      <div class="row"><dt>Exchange</dt><dd>Nasdaq</dd></div>
+      <div class="row"><dt>Headquarters</dt><dd>Mountain View</dd></div></dl></div>
+    <div class="panel"><h3>Financials / Earnings</h3><dl>
+      <div class="row"><dt>EPS (TTM)</dt><dd id="f-eps">X.XX</dd></div>
+      <div class="row"><dt>Net margin</dt><dd id="f-margin">XX.X%</dd></div>
+      <div class="row"><dt>Revenue growth</dt><dd id="f-growth">XX.X%</dd></div>
+      <div class="row"><dt>Next earnings</dt><dd id="f-next">DD.MM.</dd></div></dl></div>
+    <div class="panel"><h3>Performances</h3><dl>
+      <div class="row"><dt>1 week</dt><dd id="p-w">XX.X%</dd></div>
+      <div class="row"><dt>1 month</dt><dd id="p-m">XX.X%</dd></div>
+      <div class="row"><dt>YTD</dt><dd id="p-ytd">XX.X%</dd></div>
+      <div class="row"><dt>1 year</dt><dd id="p-y">XX.X%</dd></div></dl></div>
+    <div class="panel" id="extra" hidden><h3>Key statistics</h3><dl>
+      <div class="row"><dt>Market cap</dt><dd id="s-cap">X.XX T</dd></div>
+      <div class="row"><dt>P/E ratio</dt><dd id="s-pe">XX.X</dd></div>
+      <div class="row"><dt>Volume</dt><dd id="s-vol">XX.X M</dd></div>
+      <div class="row"><dt>52-week range</dt><dd id="s-range">XX – XX</dd></div></dl></div>
+    <button class="more" id="more" aria-expanded="false" aria-controls="extra" aria-label="Show more"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  </aside>
+  <div class="watch panel"><div class="watch-head"><h3>Watchlist</h3><span class="note">Example data</span></div><ul id="watch"></ul><p class="note" id="wnote" hidden>No match.</p></div>
+</div>
+<script>window.TV_LIVE=true</script>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="common.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>

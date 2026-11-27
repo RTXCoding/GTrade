@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading Viewer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" data-view="home">
+  <a class="logo" href="index.html">Trading Viewer</a>
+  <header>
+    <input class="search" id="search" type="search" placeholder="search for stocks, ETFs, crypto..." aria-label="Search watchlist">
+    <div class="icons-wrap">
+      <div class="icons">
+        <button class="round" data-pop="No new notifications." aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 17V10a6 6 0 0 1 12 0v7M4 17h16M10 21h4"/></svg></button>
+        <button class="round" data-pop="Sign-in is not built yet." aria-label="Profile" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 21a7.500 7.500 0 0 1 15 0"/></svg></button>
+      </div>
+      <div class="pop" id="pop" role="status" hidden></div>
+    </div>
+  </header>
+  <nav id="nav" aria-label="Main"></nav>
+  <main>
+    <div class="head"><h1 id="title">Your watchlist</h1><span class="note">Example data, fictional symbols</span></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No match in your watchlist.</p>
+  </main>
+</div>
+<script src="common.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
