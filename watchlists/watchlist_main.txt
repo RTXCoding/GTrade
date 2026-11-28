@@ -1,10 +1,11 @@
 # Default list, shown as "Watchlist". One symbol per line.
 GOOG
 NVDA
+CRWV
 TEAM
 IBRX
-SIVE
+SIVEF
 INTC
 RDDT
 LLY
-ANT
+AMD
