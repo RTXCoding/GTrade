@@ -6,12 +6,29 @@
 <title>Charts and Screening · Trading Viewer</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Charts page only: watchlist selector, clickable rows, symbol search results */
+header{position:relative}
+#results{position:absolute;top:46px;left:0;right:0;z-index:20;margin:0;padding:4px;list-style:none;max-height:340px;overflow:auto;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.12)}
+#results button,.watch li button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:8px;text-align:left;font-weight:700}
+#results button{padding:7px 8px;font-size:13px;flex-direction:column;align-items:flex-start;gap:0}
+#results button:hover,#results button:focus-visible,.watch li button:hover{background:var(--bg)}
+#results small{font-size:11px;font-weight:500;color:var(--muted)}
+#results .none{padding:8px;font-size:13px;color:var(--muted)}
+#wl-select{max-width:100%;min-width:0;font-weight:700;font-size:16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:5px 8px;cursor:pointer}
+.watch li{display:block;padding:2px 0}
+.watch li button{padding:6px 8px;min-height:44px;font-size:14px}
+.watch li button span{display:flex;flex-direction:column;align-items:flex-end}
+.watch li button[aria-current="true"]{background:var(--accent-bg);color:var(--accent)}
+</style>
 </head>
 <body>
 <div class="app" id="app" data-view="charts">
   <a class="logo" href="index.html">Trading Viewer</a>
   <header>
-    <input class="search" id="search" type="search" placeholder="search symbols..." aria-label="Search watchlist">
+    <input class="search" id="search" type="search" placeholder="search any symbol..." aria-label="Search any symbol" autocomplete="off">
+    <ul id="results" aria-label="Search results" hidden></ul>
     <div class="icons-wrap">
       <div class="icons">
         <button class="round" data-pop="No new notifications." aria-label="Notifications" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 17V10a6 6 0 0 1 12 0v7M4 17h16M10 21h4"/></svg></button>
@@ -21,39 +38,44 @@
     </div>
   </header>
   <nav id="nav" aria-label="Main"></nav>
-  <section class="chart panel" aria-label="GOOG chart">
-    <div class="chart-head"><h2>GOOG · Alphabet Inc.</h2><span class="note" id="cnote">Example chart, not real prices</span></div>
+  <section class="chart panel" aria-label="Price chart">
+    <div class="chart-head"><h2 id="title">GOOG</h2><span class="note" id="cnote">Example chart, not real prices</span></div>
     <div id="big"></div>
   </section>
   <aside class="info">
     <div class="panel">
-      <div class="ticker"><span class="mark" aria-hidden="true">✕</span>GOOG</div>
-      <div class="quote"><span id="q-price">XX.XX USD</span><span class="up" id="q-chg">+1.24 +2.3%</span></div>
-      <div class="note" id="q-note">Placeholder quote</div>
+      <div class="ticker"><span class="mark" aria-hidden="true">✕</span><span id="t-symbol">GOOG</span></div>
+      <div class="quote"><span id="q-price">—</span><span id="q-chg">—</span></div>
+      <div class="note" id="q-note">No live data</div>
     </div>
     <div class="panel" id="live"><p class="note" style="margin:0">Live data runs only in the downloaded files. This preview shows example data.</p></div>
     <div class="panel"><h3>Company info</h3><dl>
-      <div class="row"><dt>Name</dt><dd>Alphabet Inc.</dd></div>
-      <div class="row"><dt>Exchange</dt><dd>Nasdaq</dd></div>
-      <div class="row"><dt>Headquarters</dt><dd>Mountain View</dd></div></dl></div>
+      <div class="row"><dt>Name</dt><dd id="c-name">—</dd></div>
+      <div class="row"><dt>Exchange</dt><dd id="c-exchange">—</dd></div>
+      <div class="row"><dt>Country</dt><dd id="c-country">—</dd></div>
+      <div class="row"><dt>Industry</dt><dd id="c-industry">—</dd></div></dl></div>
     <div class="panel"><h3>Financials / Earnings</h3><dl>
-      <div class="row"><dt>EPS (TTM)</dt><dd id="f-eps">X.XX</dd></div>
-      <div class="row"><dt>Net margin</dt><dd id="f-margin">XX.X%</dd></div>
-      <div class="row"><dt>Revenue growth</dt><dd id="f-growth">XX.X%</dd></div>
-      <div class="row"><dt>Next earnings</dt><dd id="f-next">DD.MM.</dd></div></dl></div>
+      <div class="row"><dt>EPS (TTM)</dt><dd id="f-eps">—</dd></div>
+      <div class="row"><dt>Net margin</dt><dd id="f-margin">—</dd></div>
+      <div class="row"><dt>Revenue growth</dt><dd id="f-growth">—</dd></div>
+      <div class="row"><dt>Next earnings</dt><dd id="f-next">—</dd></div></dl></div>
     <div class="panel"><h3>Performances</h3><dl>
-      <div class="row"><dt>1 week</dt><dd id="p-w">XX.X%</dd></div>
-      <div class="row"><dt>1 month</dt><dd id="p-m">XX.X%</dd></div>
-      <div class="row"><dt>YTD</dt><dd id="p-ytd">XX.X%</dd></div>
-      <div class="row"><dt>1 year</dt><dd id="p-y">XX.X%</dd></div></dl></div>
+      <div class="row"><dt>1 week</dt><dd id="p-w">—</dd></div>
+      <div class="row"><dt>1 month</dt><dd id="p-m">—</dd></div>
+      <div class="row"><dt>YTD</dt><dd id="p-ytd">—</dd></div>
+      <div class="row"><dt>1 year</dt><dd id="p-y">—</dd></div></dl></div>
     <div class="panel" id="extra" hidden><h3>Key statistics</h3><dl>
-      <div class="row"><dt>Market cap</dt><dd id="s-cap">X.XX T</dd></div>
-      <div class="row"><dt>P/E ratio</dt><dd id="s-pe">XX.X</dd></div>
-      <div class="row"><dt>Volume</dt><dd id="s-vol">XX.X M</dd></div>
-      <div class="row"><dt>52-week range</dt><dd id="s-range">XX – XX</dd></div></dl></div>
+      <div class="row"><dt>Market cap</dt><dd id="s-cap">—</dd></div>
+      <div class="row"><dt>P/E ratio</dt><dd id="s-pe">—</dd></div>
+      <div class="row"><dt>Volume</dt><dd id="s-vol">—</dd></div>
+      <div class="row"><dt>52-week range</dt><dd id="s-range">—</dd></div></dl></div>
     <button class="more" id="more" aria-expanded="false" aria-controls="extra" aria-label="Show more"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
   </aside>
-  <div class="watch panel"><div class="watch-head"><h3>Watchlist</h3><span class="note">Example data</span></div><ul id="watch"></ul><p class="note" id="wnote" hidden>No match.</p></div>
+  <div class="watch panel">
+    <div class="watch-head"><select id="wl-select" aria-label="Choose watchlist"><option>Watchlist</option></select><span class="note" id="wl-count"></span></div>
+    <ul id="watch"></ul>
+    <p class="note" id="wnote" hidden></p>
+  </div>
 </div>
 <script>window.TV_LIVE=true</script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js"></script>
