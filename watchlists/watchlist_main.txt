@@ -1,3 +1,4 @@
+# Default list, shown as "Watchlist". One symbol per line.
 GOOG
 NVDA
 TEAM
